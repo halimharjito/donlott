@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donlotke Lim</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: linear-gradient(180deg, #fce4ec, #e1bee7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+h1 {
+    background: linear-gradient(90deg, #ff4081, #7c4dff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.donlot {
+    background: linear-gradient(90deg, #ff4081, #f06292);
+    color: white;
+}
+
+.donlot:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.mode {
+    background: #eee;
+}
+
+.dark {
+    background: #121212;
+}
+
+.dark .container {
+    background: #1e1e1e;
+    color: white;
+}
+
+.dark input {
+    background: #2c2c2c;
+    color: white;
+    border: 1px solid #444;
+}
+
+.dark .mode {
+    background: #333;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Donlotke Lim</h1>
+
+    <form id="linkForm" action="/download" method="POST" autocomplete="off">
+        <input name="url" id="linkInput" placeholder="Tempel link fidio fesnuke">
+        <button type="submit" class="donlot" id="donlotBtn" disabled>
+            link e ra valid kui
+        </button>
+    </form>
+
+    <button class="mode" id="modeBtn" onclick="toggleMode()">
+        🌙 Mode Peteng
+    </button>
+</div>
+
+<script>
+const input = document.getElementById("linkInput")
+const button = document.getElementById("donlotBtn")
+const form = document.getElementById("linkForm")
+
+function isValidLink(value) {
+    const pattern = /^(https?:\/\/)?(www\.)?facebook\.com\/.+/i
+    return pattern.test(value)
+}
+
+input.addEventListener("input", function() {
+    const value = input.value.trim()
+
+    if (isValidLink(value)) {
+        button.disabled = false
+        button.textContent = "⬇ Donlot"
+    } else {
+        button.disabled = true
+        button.textContent = "link e ra valid kui"
+    }
+})
+
+
+
+function toggleMode() {
+    const body = document.body
+    const btn = document.getElementById("modeBtn")
+
+    body.classList.toggle("dark")
+
+    if (body.classList.contains("dark")) {
+        btn.textContent = "☀ Mode Padang"
+    } else {
+        btn.textContent = "🌙 Mode Peteng"
+    }
+}
+</script>
+
+</body>
+</html>
